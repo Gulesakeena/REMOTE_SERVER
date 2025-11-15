@@ -21,8 +21,13 @@ mcp = FastMCP("ExpenseTrackerPro")
 # -------------------------
 # Database Initialization
 # -------------------------
+# -------------------------
+# Database Initialization
+# -------------------------
 def db_connect():
-    return sqlite3.connect(DB_PATH)
+    # Enable read/write, create if missing
+    return sqlite3.connect(DB_PATH, timeout=30, check_same_thread=False)
+
 
 def init_db():
     with db_connect() as conn:
